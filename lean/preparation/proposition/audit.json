@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The summand at j=0 vanishes. At j=−(n+1), its nonpositive part is the constant −1.",
+      "clause": "bilateral-coefficients",
+      "conclusion": "The finsum equals the coefficient of the actual bilateral Laurent sum.",
+      "definitions": "HahnSeries.single j 1 is x^j in ℚ((x)). The exponent n+j is an integer, and the coefficient is at exponent −k.",
+      "dependencies": "Mathlib LaurentSeries and HahnSeries supply the formal objects. The upstream coefficient_finite and coeff_hsum give the bridge.",
+      "hypotheses": "The Laurent expansion is at zero and rows start at n=1.",
+      "nonvacuity": "The least exponents are j for positive j and h(h−n−1) for j=−h<0. They are bounded below and tend to infinity on both tails.",
+      "quantifiers": "The summation index j ranges over all integers. Every positive row and every included column is covered.",
+      "scope_and_credit": "Hanna's NAME and Formula (1) specify the series. Ma and Zhang v4, Lemma 1, proves the coefficient bridge and the row bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Finset.range of the endpoint plus one includes both boundary columns. The k=0 term is zero from the factor k.",
+      "clause": "alternating-first-moment",
+      "conclusion": "The definition gives the full alternating first moment with no truncated range.",
+      "definitions": "The weight is −(−1)^k k. The common negative sign is moved outside the finite sum.",
+      "dependencies": "The Laurent coefficient definition and ordinary finite sum are sufficient. The first conjunct of the pinned result identifies this same moment.",
+      "hypotheses": "Natural division by 2 is the required floor on the nonnegative row index.",
+      "nonvacuity": "For n=1 the full row is (−1, 1), and the moment equals 1.",
+      "quantifiers": "For every positive n the sum is over all natural k from 0 through floor((n+1)/2)^2.",
+      "scope_and_credit": "This is Hanna's Formula (6). Formula (3) uses weight k, Formula (4) uses k², and Formula (5) uses weight −(−1)^k.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The constant term on each side is zero. The coefficient of z is 1 and corresponds to the first row.",
+      "clause": "ordinary-generating-function",
+      "conclusion": "The OGF equals z(1−z+8z²)/((1+z)²(1−2z)²). The target multiplies both sides by that denominator.",
+      "definitions": "PowerSeries.mk gives the row moments with zero constant coefficient. PowerSeries.X is the generating variable.",
+      "dependencies": "Mathlib PowerSeries represents the target. The last conjunct of the pinned result transfers the identity through the ring map ℤ→ℚ.",
+      "hypotheses": "The calculation takes place in ℚ[[z]], where the denominator with constant term 1 is a unit.",
+      "nonvacuity": "The cleared identity is equivalent to the rational expression as a formal series. The full equality was independently compiled against the frozen target.",
+      "quantifiers": "Equality of formal power series requires equality at every coefficient.",
+      "scope_and_credit": "Hanna marked (6) conjectural in OEIS. Ma and Zhang v4, Corollary 6 and equation (7), gives the complete written proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "dd66a6fc92ec5e78e7acf54172a76af92aee81806a13aeea8f4c1d7343c8e179",
+  "repository": "lean4human/L4H-20261208-091115-2434-oeis-a391810-laurent-alternating-first-moment",
+  "reviewer_operation": "site-review-wv0EFKFf0owFfBoqP0Xs0g3ZSwI8O6dW2h17rQdfNUY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed OEIS entry and the revision 2 insertion agree on the full alternating first moment and the exact ordinary generating function. The frozen English and Chinese statements and the registered Target.lean preserve all mathematical conditions. The latter represents the identical bilateral coefficients and clears a unit denominator. Ma and Zhang v4, Lemma 1 and Corollary 6, proves the full formula, and the pinned TrureTuring declaration was independently compiled with the proof adapter against the frozen target.",
+  "source_digest": "de52bb6058e3d14793c7115d73204ee40e96d4efc59e2eaeef7ea85c51cf9d1c",
+  "target_id": "proposition"
+}

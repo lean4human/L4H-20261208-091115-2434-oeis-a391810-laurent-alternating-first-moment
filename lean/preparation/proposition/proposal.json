@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "T(n,k)=[x^{-k}]\\sum_{j\\in\\mathbb Z}x^j(1-x^j)^{n+j}",
+      "id": "bilateral-coefficients",
+      "lean_fragment": "(monomial * (1 - monomial) ^ ((n : ℤ) + j)).coeff (-(k : ℤ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A_n=-\\sum_{k=0}^{B_n}(-1)^k k\\,T(n,k).",
+      "id": "alternating-first-moment",
+      "lean_fragment": "-∑ k ∈ Finset.range (((n + 1) / 2) ^ 2 + 1),\n      (-1 : ℚ) ^ k * (k : ℚ) * a391810Entry n k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sum_{n\\ge 1} A_n z^n=\\frac{z(1-z+8z^2)}{(1+z)^2(1-2z)^2}.",
+      "id": "ordinary-generating-function",
+      "lean_fragment": "PowerSeries.mk a391810AlternatingFirstMoment *\n      ((1 + PowerSeries.X) ^ 2 * (1 - 2 * PowerSeries.X) ^ 2) =\n    PowerSeries.X * (1 - PowerSeries.X + 8 * PowerSeries.X ^ 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-668953d086b4886fb479ced40374b21296e0c058",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition uses the original bilateral Laurent coefficients and the full alternating first moment to express the generating function as an identity in ℚ[[z]].",
+      "credit": "Paul D. Hanna added Formula (6) in revision 2 on December 21, 2025. Haobo Ma and Wenlin Zhang gave a written proof in version 4, Corollary 6. TrureTuring contributors formalized the identity in HannaLaurentAlternatingMoment.result.",
+      "motivation": "The conjecture determines one weighted total for each complete Laurent row of OEIS A391810 through a single ordinary generating function.",
+      "statement": "For each positive integer $n$, define the endpoint and entries of row $n$ of OEIS A391810 by formal Laurent expansion at $x=0$.\n\n$$\nB_n=\\left\\lfloor\\frac{n+1}{2}\\right\\rfloor^2,\\qquad\nT(n,k)=[x^{-k}]\\sum_{j\\in\\mathbb Z}x^j(1-x^j)^{n+j}\n\\quad (0\\le k\\le B_n).\n$$\n\nForm the alternating first moment of the full row.\n\n$$\nA_n=-\\sum_{k=0}^{B_n}(-1)^k k\\,T(n,k).\n$$\n\nPaul D. Hanna conjectured the following ordinary generating function.\n\n$$\n\\sum_{n\\ge 1} A_n z^n=\\frac{z(1-z+8z^2)}{(1+z)^2(1-2z)^2}.\n$$",
+      "title": "Hanna’s A391810 alternating first moment and its generating function"
+    },
+    "zh": {
+      "contribution": "冻结命题保留原双边 Laurent 系数及全行权重，并在有理形式幂级数环中表达生成函数恒等式。",
+      "credit": "Paul D. Hanna 于 2025 年 12 月 21 日在第 2 版加入公式 (6)。Haobo Ma 和 Wenlin Zhang 在第 4 版推论 6 给出书面证明。TrureTuring 贡献者以 HannaLaurentAlternatingMoment.result 形式化这一恒等式。",
+      "motivation": "这一猜想用一个普通生成函数给出 A391810 每个完整 Laurent 行的交错一阶加权和。",
+      "statement": "对每个正整数 $n$，将下式在 $x=0$ 处作形式 Laurent 展开，定义 OEIS A391810 第 $n$ 行的端点及各项。\n\n$$\nB_n=\\left\\lfloor\\frac{n+1}{2}\\right\\rfloor^2,\\qquad\nT(n,k)=[x^{-k}]\\sum_{j\\in\\mathbb Z}x^j(1-x^j)^{n+j}\n\\quad (0\\le k\\le B_n).\n$$\n\n取全行的交错一阶加权和。\n\n$$\nA_n=-\\sum_{k=0}^{B_n}(-1)^k k\\,T(n,k).\n$$\n\nPaul D. Hanna 猜想，该数列的普通生成函数满足下列恒等式。\n\n$$\n\\sum_{n\\ge 1} A_n z^n=\\frac{z(1-z+8z^2)}{(1+z)^2(1-2z)^2}.\n$$",
+      "title": "Hanna 的 A391810 全行交错一阶加权和及其普通生成函数"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-091115-2434-oeis-a391810-laurent-alternating-first-moment",
+  "review_scope": {
+    "boundary_cases": "The j=0 term vanishes at positive rows. Both k endpoints are included. The power-series coefficient at index zero is set to zero.",
+    "correspondence": {
+      "conclusion": "Its ordinary generating function is z(1−z+8z²)/((1+z)²(1−2z)²).",
+      "correspondence": "Lean uses an integer exponent for the original Laurent terms, finite coefficient sums, and a power series with zero at index zero. The denominator has constant coefficient 1, making the cleared equality equivalent.",
+      "definitions": "The row entry at k is the coefficient of x^(−k) of the bilateral Laurent sum at zero. The full moment uses the weight −(−1)^k k.",
+      "hypotheses": "The original sequence starts at n=1. The inclusive endpoint for k is floor((n+1)/2)^2.",
+      "reviewer": "site-review-wv0EFKFf0owFfBoqP0Xs0g3ZSwI8O6dW2h17rQdfNUY",
+      "scope": "Formula (6) is the target. Formulas (2)–(5), comments (C.1)–(C.11), the companion squared-norm definition, and the two related bilateral identities each have distinct statements.",
+      "source_statement": "OEIS A391810 revision 39, Formula (6), with NAME, the endpoint COMMENT, and Formula (1) defining the Laurent rows. The revision 2 diff identifies Hanna as the proposer."
+    },
+    "dependencies": "Ma–Zhang v4, Lemma 1 and Corollary 6. Mathlib LaurentSeries, HahnSeries and PowerSeries. TrureTuring commit 319003fd4fb142c40fd66dcc33ac1295944461b1 supplies coefficient_finite and HannaLaurentAlternatingMoment.result.",
+    "domains": "The Laurent summation index and exponents are integers. Row and column indices are naturals, with positive rows. The Laurent and power-series coefficient field is ℚ.",
+    "nonvacuity": "Every Laurent coefficient has finite support by the least-exponent bounds, and the denominator is a unit by its constant coefficient.",
+    "preparer": "site-publication-668953d086b4886fb479ced40374b21296e0c058",
+    "reviewer": "site-review-wv0EFKFf0owFfBoqP0Xs0g3ZSwI8O6dW2h17rQdfNUY",
+    "source_sha256": "de52bb6058e3d14793c7115d73204ee40e96d4efc59e2eaeef7ea85c51cf9d1c",
+    "target_digest": "652073a3ae3e8dabdc328ddd5da648af59ed4a851f11e6b598948616b483e873"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "A391810/internal, revision 39 (February 3, 2026), FORMULA (6) (line beginning “(6) Sum_{k=0..floor((n+1)/2)^2}”), with the row definition in FORMULA (1), the endpoint in COMMENTS and the attribution in AUTHOR.",
+    "path": "README.md",
+    "prior_credit": "Haobo Ma and Wenlin Zhang prove the exact identity in Corollary 6 of their November 2, 2026 version 4 preprint (DOI 10.5281/zenodo.23885969). TrureTuring’s HannaLaurentAlternatingMoment.result formalizes it.",
+    "revision": "668953d086b4886fb479ced40374b21296e0c058",
+    "sha256": "de52bb6058e3d14793c7115d73204ee40e96d4efc59e2eaeef7ea85c51cf9d1c"
+  },
+  "source_digest": "de52bb6058e3d14793c7115d73204ee40e96d4efc59e2eaeef7ea85c51cf9d1c",
+  "sources": {
+    "README.md": {
+      "sha256": "de52bb6058e3d14793c7115d73204ee40e96d4efc59e2eaeef7ea85c51cf9d1c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.LaurentSeries\nimport Mathlib.RingTheory.HahnSeries.Summable\nimport Mathlib.RingTheory.PowerSeries.Basic\n\nopen scoped BigOperators\n\n/-- For a positive row index, the coefficient of `x^(-k)` in the bilateral Laurent sum. -/\nnoncomputable def a391810Entry (n k : ℕ) : ℚ :=\n  ∑ᶠ j : ℤ,\n    let monomial : LaurentSeries ℚ := HahnSeries.single j 1\n    (monomial * (1 - monomial) ^ ((n : ℤ) + j)).coeff (-(k : ℤ))\n\n/-- The alternating first moment, with coefficient zero at index zero. -/\nnoncomputable def a391810AlternatingFirstMoment (n : ℕ) : ℚ :=\n  if n = 0 then 0 else\n    -∑ k ∈ Finset.range (((n + 1) / 2) ^ 2 + 1),\n      (-1 : ℚ) ^ k * (k : ℚ) * a391810Entry n k\n\n/-- Formula (6), after multiplication by the denominator of the OGF. -/\ndef wishpool_target_prop : Prop :=\n  PowerSeries.mk a391810AlternatingFirstMoment *\n      ((1 + PowerSeries.X) ^ 2 * (1 - 2 * PowerSeries.X) ^ 2) =\n    PowerSeries.X * (1 - PowerSeries.X + 8 * PowerSeries.X ^ 2)\n",
+    "state": "preparing",
+    "target_digest": "652073a3ae3e8dabdc328ddd5da648af59ed4a851f11e6b598948616b483e873"
+  },
+  "target_id": "proposition"
+}
