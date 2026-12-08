@@ -24,6 +24,30 @@
           "value": "该有理生成函数同时确定所有 Laurent 行的交错一阶加权总和。"
         }
       },
+      "review": {
+        "boundary_cases": "The j=0 term vanishes at positive rows. Both k endpoints are included. The power-series coefficient at index zero is set to zero.",
+        "correspondence": {
+          "conclusion": "Its ordinary generating function is z(1−z+8z²)/((1+z)²(1−2z)²).",
+          "correspondence": "Lean uses an integer exponent for the original Laurent terms, finite coefficient sums, and a power series with zero at index zero. The denominator has constant coefficient 1, making the cleared equality equivalent.",
+          "definitions": "The row entry at k is the coefficient of x^(−k) of the bilateral Laurent sum at zero. The full moment uses the weight −(−1)^k k.",
+          "hypotheses": "The original sequence starts at n=1. The inclusive endpoint for k is floor((n+1)/2)^2.",
+          "reviewer": "site-review-wv0EFKFf0owFfBoqP0Xs0g3ZSwI8O6dW2h17rQdfNUY",
+          "scope": "Formula (6) is the target. Formulas (2)–(5), comments (C.1)–(C.11), the companion squared-norm definition, and the two related bilateral identities each have distinct statements.",
+          "source_statement": "OEIS A391810 revision 39, Formula (6), with NAME, the endpoint COMMENT, and Formula (1) defining the Laurent rows. The revision 2 diff identifies Hanna as the proposer."
+        },
+        "dependencies": "Ma–Zhang v4, Lemma 1 and Corollary 6. Mathlib LaurentSeries, HahnSeries and PowerSeries. TrureTuring commit 319003fd4fb142c40fd66dcc33ac1295944461b1 supplies coefficient_finite and HannaLaurentAlternatingMoment.result.",
+        "domains": "The Laurent summation index and exponents are integers. Row and column indices are naturals, with positive rows. The Laurent and power-series coefficient field is ℚ.",
+        "evidence": {
+          "audit_sha256": "6d8caefa4389a953296bbe9b5b24da8e133ff54cdda7c3519f301e9d080b42ed",
+          "owner_pull_request": 1,
+          "proposal_sha256": "dd66a6fc92ec5e78e7acf54172a76af92aee81806a13aeea8f4c1d7343c8e179"
+        },
+        "nonvacuity": "Every Laurent coefficient has finite support by the least-exponent bounds, and the denominator is a unit by its constant coefficient.",
+        "preparer": "site-publication-668953d086b4886fb479ced40374b21296e0c058",
+        "reviewer": "site-review-wv0EFKFf0owFfBoqP0Xs0g3ZSwI8O6dW2h17rQdfNUY",
+        "source_sha256": "de52bb6058e3d14793c7115d73204ee40e96d4efc59e2eaeef7ea85c51cf9d1c",
+        "target_digest": "652073a3ae3e8dabdc328ddd5da648af59ed4a851f11e6b598948616b483e873"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "668953d086b4886fb479ced40374b21296e0c058",
         "sha256": "de52bb6058e3d14793c7115d73204ee40e96d4efc59e2eaeef7ea85c51cf9d1c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "652073a3ae3e8dabdc328ddd5da648af59ed4a851f11e6b598948616b483e873"
     }
   }
